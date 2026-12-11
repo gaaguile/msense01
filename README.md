@@ -5,6 +5,7 @@ Blank Python 3.8 project. Layout:
 - `src/msense01/` – package code
 - `tests/` – pytest tests
 - `docs/decisions.md` – dated decision log (newest first)
+- `docs/workflow.md` – Mermaid flowcharts for change delivery, CI, and local setup
 
 ## Setup (Anaconda / Miniconda, Windows PowerShell)
 

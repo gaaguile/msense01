@@ -17,6 +17,11 @@ Newest first.
 
 - Pinned to the newest releases that support Python 3.8: `numpy>=1.24,<1.25` (1.24.4) and `pandas>=2.0,<2.1` (2.0.3). Newer releases dropped Python 3.8.
 
+## 2026-12-11 — Mermaid flowcharts in Markdown, no Python package
+
+- Diagrams are Mermaid code blocks in `docs/workflow.md`. GitHub renders them natively, so no Python library (such as `mermaid-py`) or Node tooling is added.
+- Rendering was not checked locally; it is checked on the GitHub PR page.
+
 ## 2026-12-11 — Blank Python 3.8 project scaffold
 
 - Python 3.8 target (`requires-python = ">=3.8,<3.9"`). Installed Python 3.8.10 via winget for verification.
