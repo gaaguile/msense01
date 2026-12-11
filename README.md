@@ -6,13 +6,17 @@ Blank Python 3.8 project. Layout:
 - `tests/` – pytest tests
 - `docs/decisions.md` – dated decision log (newest first)
 
-## Setup (Windows PowerShell)
+## Setup (Anaconda / Miniconda, Windows PowerShell)
+
+Anaconda's `defaults` channel needs its Terms of Service accepted, so the env is built from `conda-forge` only:
 
 ```powershell
-py -3.8 -m venv .venv
-.\.venv\Scripts\Activate.ps1
+conda create -n msense01 --override-channels -c conda-forge python=3.8 pip -y
+conda activate msense01
 python -m pip install -e ".[dev]"
 ```
+
+`environment.yml` records the same spec (Python 3.8, conda-forge, editable install with dev extras).
 
 ## Test
 
