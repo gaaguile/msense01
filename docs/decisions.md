@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-11 — Command-line entry point
+
+- `python -m msense01 WORKBOOK [--out PATH]` reads the BH Data sheet and writes the plan view as standalone HTML. The default output is `bh_plan_view.html` in the current folder.
+- The workbook path is a required argument, because the workbook is untracked and not part of the repo.
+
 ## 2026-12-11 — BH Data plan view built with plotly
 
 - `msense01.data.build_bh_plan_view(bh)` returns a plotly figure: x_coord against y_coord, one trace per bench, coloured by Cu (`bh_cu_%`) with a dropdown to switch to Mo (`bh_mo_%`). The Bench dropdown shows one bench at a time, with no "All benches" option.
