@@ -1,0 +1,38 @@
+"""Command-line entry point: python -m msense01 WORKBOOK [--out PATH].
+
+Reads the BH Data sheet from the workbook and writes the plan view as a
+standalone HTML file (plotly.js is loaded from a CDN).
+"""
+
+import argparse
+from pathlib import Path
+from typing import List, Optional
+
+from msense01.data import build_bh_plan_view, load_sheets
+
+DEFAULT_OUT = "bh_plan_view.html"
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="python -m msense01",
+        description="Write the BH Data plan view (x_coord, y_coord by bench) as HTML.",
+    )
+    parser.add_argument("workbook", type=Path, help="path to the .xlsx workbook")
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=Path(DEFAULT_OUT),
+        help=f"output HTML file (default: {DEFAULT_OUT})",
+    )
+    args = parser.parse_args(argv)
+
+    sheets = load_sheets(args.workbook)
+    fig = build_bh_plan_view(sheets["BH Data"])
+    fig.write_html(str(args.out), include_plotlyjs="cdn")
+    print(args.out.resolve())
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

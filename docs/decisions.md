@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-11 — Command-line entry point
+
+- `python -m msense01 WORKBOOK [--out PATH]` reads the BH Data sheet and writes the plan view as standalone HTML. The default output is `bh_plan_view.html` in the current folder.
+- The workbook path is a required argument, because the workbook is untracked and not part of the repo.
+
 ## 2026-12-11 — Plan view legends and full-number axes
 
 - Colour bar titles describe each grade: `bh_cu_%` as Copper % and `bh_mo_%` as Molybdenum %, both from laboratory assay of the blasthole.

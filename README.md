@@ -19,6 +19,15 @@ python -m pip install -e ".[dev]"
 
 `environment.yml` records the same spec (Python 3.8, conda-forge, editable install with dev extras).
 
+## Run the BH Data plan view
+
+```powershell
+conda activate msense01
+python -m msense01 "src\MTL New Hire Coding Exercise.xlsx" --out bh_plan_view.html
+```
+
+This writes an interactive HTML file and prints its full path. Open it in a browser. Plotly.js loads from a CDN, so the browser needs internet access.
+
 ## Test
 
 ```powershell
