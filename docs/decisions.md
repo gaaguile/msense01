@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-11 — plotly as runtime dependency
+
+- `plotly>=7.1,<8` (7.1.0 installed). Its metadata declares `Requires-Python >=3.8`, so it supports the project's target.
+- Charts can be exported as standalone HTML (`write_html`). Cloudflare Pages can host those files, but not Dash apps. Deployment is deferred.
+- This branch is based on `deps/numpy-pandas` (PR #3). Its PR will include the numpy/pandas commit until #3 merges.
+
 ## 2026-12-11 — numpy and pandas as runtime dependencies
 
 - Pinned to the newest releases that support Python 3.8: `numpy>=1.24,<1.25` (1.24.4) and `pandas>=2.0,<2.1` (2.0.3). Newer releases dropped Python 3.8.
