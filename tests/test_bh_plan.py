@@ -52,3 +52,22 @@ def test_grade_dropdown_switches_colour_column():
     assert mo_colors[0][0] == 0.0012
     assert pd.isna(mo_colors[0][1])  # missing Mo value stays missing
     assert mo_colors[1] == [0.0041]
+
+
+def test_legends_describe_cu_and_mo_from_assay():
+    fig = build_bh_plan_view(_bh_sample())
+
+    cu_title = fig.data[0].marker.colorbar.title.text
+    assert cu_title.startswith("bh_cu_%: Copper %")
+    assert "from laboratory assay" in cu_title
+
+    mo_title = fig.layout.updatemenus[0].buttons[1].args[0]["marker.colorbar.title"]
+    assert mo_title.startswith("bh_mo_%: Molybdenum %")
+    assert "from laboratory assay" in mo_title
+
+
+def test_axes_show_whole_numbers_in_full():
+    fig = build_bh_plan_view(_bh_sample())
+
+    assert fig.layout.xaxis.tickformat == "d"
+    assert fig.layout.yaxis.tickformat == "d"

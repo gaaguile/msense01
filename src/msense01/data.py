@@ -11,6 +11,12 @@ SHEET_NAMES = ("Bucket Data", "BH Data", "Column Descriptions")
 # Grade columns the plan view can colour by: label shown in the dropdown -> column.
 GRADE_COLUMNS = {"Cu (bh_cu_%)": "bh_cu_%", "Mo (bh_mo_%)": "bh_mo_%"}
 
+# Legend (colour bar title) for each grade column.
+GRADE_LEGENDS = {
+    "bh_cu_%": "bh_cu_%: Copper % for the blasthole<br>from laboratory assay",
+    "bh_mo_%": "bh_mo_%: Molybdenum % for the blasthole<br>from laboratory assay",
+}
+
 
 def load_sheets(path: Union[str, Path]) -> Dict[str, pd.DataFrame]:
     """Read the Bucket Data, BH Data and Column Descriptions sheets.
@@ -45,7 +51,7 @@ def build_bh_plan_view(bh: pd.DataFrame) -> go.Figure:
                     size=5,
                     color=sub["bh_cu_%"],
                     colorscale="Viridis",
-                    colorbar=dict(title="Cu (bh_cu_%)"),
+                    colorbar=dict(title=GRADE_LEGENDS["bh_cu_%"]),
                     showscale=True,
                 ),
                 customdata=sub[
@@ -69,7 +75,7 @@ def build_bh_plan_view(bh: pd.DataFrame) -> go.Figure:
             dict(
                 label=label,
                 method="restyle",
-                args=[{"marker.color": colors, "marker.colorbar.title": label}],
+                args=[{"marker.color": colors, "marker.colorbar.title": GRADE_LEGENDS[column]}],
             )
         )
 
@@ -84,8 +90,9 @@ def build_bh_plan_view(bh: pd.DataFrame) -> go.Figure:
     fig.update_layout(
         template="plotly_white",
         title="BH Data plan view (x_coord, y_coord) by bench",
-        xaxis=dict(title="x_coord", scaleanchor="y", scaleratio=1),
-        yaxis=dict(title="y_coord"),
+        # tickformat "d" prints whole numbers in full (84000, not 84k).
+        xaxis=dict(title="x_coord", tickformat="d", scaleanchor="y", scaleratio=1),
+        yaxis=dict(title="y_coord", tickformat="d"),
         height=700,
         updatemenus=[
             dict(
