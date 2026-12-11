@@ -2,7 +2,7 @@
 
 Blank Python 3.8 project. Layout:
 
-- `src/msense01/` – package code
+- `src/msense01/` – package code; `data.py` loads the Bucket Data, BH Data and Column Descriptions sheets from the workbook into pandas DataFrames (`load_sheets(path)`)
 - `tests/` – pytest tests
 - `docs/decisions.md` – dated decision log (newest first)
 - `docs/workflow.md` – Mermaid flowcharts for change delivery, CI, and local setup

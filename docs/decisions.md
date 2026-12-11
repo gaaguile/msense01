@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-11 — Workbook loader takes a path, is not tied to the file
+
+- `msense01.data.load_sheets(path)` reads the three sheets into a dict of DataFrames. The path is an argument, not a default, because the workbook is untracked and CI doesn't have it.
+- Tests build a small workbook in a temp folder, so they run in CI without the real data.
+
 ## 2026-12-11 — openpyxl as runtime dependency
 
 - `openpyxl>=3.1,<3.2` (3.1.5 installed). pandas needs it to read `.xlsx` files. Its metadata declares `Requires-Python >=3.8`.
