@@ -50,7 +50,8 @@ def build_bh_plan_view(bh: pd.DataFrame) -> go.Figure:
                 marker=dict(
                     size=5,
                     color=sub["bh_cu_%"],
-                    colorscale="Viridis",
+                    # Lower grades red, higher grades blue (both Cu and Mo).
+                    colorscale=[[0, "red"], [1, "blue"]],
                     colorbar=dict(title=GRADE_LEGENDS["bh_cu_%"]),
                     showscale=True,
                 ),
