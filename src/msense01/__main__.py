@@ -1,7 +1,7 @@
-"""Command-line entry point: python -m msense01 WORKBOOK [--out PATH].
+"""Punto de entrada por línea de comandos: python -m msense01 WORKBOOK [--out PATH].
 
-Reads the BH Data sheet from the workbook and writes the plan view as a
-standalone HTML file (plotly.js is loaded from a CDN).
+Lee la hoja BH Data del libro y escribe la vista en planta como un archivo HTML
+independiente (plotly.js se carga desde un CDN).
 """
 
 import argparse

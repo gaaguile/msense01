@@ -1,48 +1,48 @@
-# Workflow flowcharts
+# Diagramas de flujo del proceso
 
-Diagrams are Mermaid, embedded in Markdown. GitHub renders them, so no Python package is needed. Update them in the same PR that changes the process they describe.
+Los diagramas están escritos en Mermaid, incrustados en Markdown. GitHub los renderiza, así que no se necesita ningún paquete de Python. Actualícelos en el mismo PR que cambie el proceso que describen.
 
-## Change delivery
+## Entrega de cambios
 
-How a change gets from a local branch to `main`.
+Cómo un cambio pasa de una rama local a `main`.
 
 ```mermaid
 flowchart TD
-    A[Create branch from main] --> B[Edit code and docs]
-    B --> C[Run pytest locally in msense01 env]
-    C -->|fails| B
-    C -->|passes| D[Commit with clear message]
-    D --> E[Push branch and open PR]
-    E --> F[CI runs on pull request]
-    F -->|red| B
-    F -->|green| G{Owner asked to merge?}
-    G -->|no| H[PR stays open for review]
-    G -->|yes| I[Merge PR into main]
-    I --> J[CI runs on main]
+    A[Crear rama desde main] --> B[Editar código y documentación]
+    B --> C[Ejecutar pytest localmente en el entorno msense01]
+    C -->|falla| B
+    C -->|pasa| D[Hacer commit con mensaje claro]
+    D --> E[Subir la rama y abrir PR]
+    E --> F[CI se ejecuta en el pull request]
+    F -->|rojo| B
+    F -->|verde| G{¿El responsable pidió fusionar?}
+    G -->|no| H[El PR queda abierto para revisión]
+    G -->|sí| I[Fusionar PR en main]
+    I --> J[CI se ejecuta en main]
 ```
 
-## CI pipeline
+## Pipeline de CI
 
-What `.github/workflows/ci.yml` does on each run.
+Qué hace `.github/workflows/ci.yml` en cada ejecución.
 
 ```mermaid
 flowchart LR
-    T[Trigger: pull_request or push to main] --> R[Start ubuntu-22.04 runner]
-    R --> C[Checkout repo]
-    C --> P[Set up Python 3.8]
+    T[Disparador: pull_request o push a main] --> R[Iniciar runner ubuntu-22.04]
+    R --> C[Descargar el repositorio]
+    C --> P[Configurar Python 3.8]
     P --> I[pip install -e .[dev]]
     I --> X[python -m pytest]
-    X -->|exit 0| OK[Check green]
-    X -->|test failure| NO[Check red]
+    X -->|código 0| OK[Check en verde]
+    X -->|falla una prueba| NO[Check en rojo]
 ```
 
-## Local setup
+## Configuración local
 
-How a new machine gets the project environment.
+Cómo una máquina nueva obtiene el entorno del proyecto.
 
 ```mermaid
 flowchart TD
-    A[Install Miniconda] --> B[conda create -n msense01 with python=3.8 from conda-forge]
+    A[Instalar Miniconda] --> B[conda create -n msense01 con python=3.8 desde conda-forge]
     B --> C[conda activate msense01]
     C --> D[python -m pip install -e .[dev]]
     D --> E[python -m pytest]
