@@ -2,12 +2,6 @@
 
 Newest first.
 
-<<<<<<< HEAD
-## 2026-12-11 — Mermaid flowcharts in Markdown, no Python package
-
-- Diagrams are Mermaid code blocks in `docs/workflow.md`. GitHub renders them natively, so no Python library (such as `mermaid-py`) or Node tooling is added.
-- Rendering was not checked locally; it is checked on the GitHub PR page.
-=======
 ## 2026-12-11 — openpyxl as runtime dependency
 
 - `openpyxl>=3.1,<3.2` (3.1.5 installed). pandas needs it to read `.xlsx` files. Its metadata declares `Requires-Python >=3.8`.
@@ -22,7 +16,11 @@ Newest first.
 ## 2026-12-11 — numpy and pandas as runtime dependencies
 
 - Pinned to the newest releases that support Python 3.8: `numpy>=1.24,<1.25` (1.24.4) and `pandas>=2.0,<2.1` (2.0.3). Newer releases dropped Python 3.8.
->>>>>>> origin/main
+
+## 2026-12-11 — Mermaid flowcharts in Markdown, no Python package
+
+- Diagrams are Mermaid code blocks in `docs/workflow.md`. GitHub renders them natively, so no Python library (such as `mermaid-py`) or Node tooling is added.
+- Rendering was not checked locally; it is checked on the GitHub PR page.
 
 ## 2026-12-11 — Blank Python 3.8 project scaffold
 
