@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-11 — Plan view legends and full-number axes
+
+- Colour bar titles describe each grade: `bh_cu_%` as Copper % and `bh_mo_%` as Molybdenum %, both from laboratory assay of the blasthole.
+- Axis ticks use plotly `tickformat="d"`, so coordinates read 84000 rather than 84k.
+
 ## 2026-12-11 — BH Data plan view built with plotly
 
 - `msense01.data.build_bh_plan_view(bh)` returns a plotly figure: x_coord against y_coord, one trace per bench, coloured by Cu (`bh_cu_%`) with a dropdown to switch to Mo (`bh_mo_%`). The Bench dropdown shows one bench at a time, with no "All benches" option.
