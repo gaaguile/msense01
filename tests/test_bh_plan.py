@@ -32,7 +32,7 @@ def test_hover_shows_full_values_and_pattern():
     assert "x_coord=%{x}" in template
     assert "y_coord=%{y}" in template
     assert "z_coord=" in template
-    assert "%{x:" not in template  # no rounding format on coordinates
+    assert "%{x:" not in template  # sin formato de redondeo en las coordenadas
 
 
 def test_bench_dropdown_has_no_all_option():
@@ -50,7 +50,7 @@ def test_grade_dropdown_switches_colour_column():
     assert [b.label for b in grade_menu.buttons] == list(GRADE_COLUMNS)
     mo_colors = grade_menu.buttons[1].args[0]["marker.color"]
     assert mo_colors[0][0] == 0.0012
-    assert pd.isna(mo_colors[0][1])  # missing Mo value stays missing
+    assert pd.isna(mo_colors[0][1])  # el valor de Mo faltante sigue faltante
     assert mo_colors[1] == [0.0041]
 
 
@@ -71,8 +71,8 @@ def test_grade_colours_run_red_low_to_blue_high():
 
     for trace in fig.data:
         scale = trace.marker.colorscale
-        assert scale[0][1] == "red"  # lowest grade
-        assert scale[-1][1] == "blue"  # highest grade
+        assert scale[0][1] == "red"  # ley más baja
+        assert scale[-1][1] == "blue"  # ley más alta
 
 
 def test_axes_show_whole_numbers_in_full():

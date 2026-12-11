@@ -1,15 +1,15 @@
 # msense01
 
-Blank Python 3.8 project. Layout:
+Proyecto base en Python 3.8. Estructura:
 
-- `src/msense01/` – package code; `data.py` loads the Bucket Data, BH Data and Column Descriptions sheets from the workbook into pandas DataFrames (`load_sheets(path)`)
-- `tests/` – pytest tests
-- `docs/decisions.md` – dated decision log (newest first)
-- `docs/workflow.md` – Mermaid flowcharts for change delivery, CI, and local setup
+- `src/msense01/` – código del paquete; `data.py` carga las hojas Bucket Data, BH Data y Column Descriptions del libro en DataFrames de pandas (`load_sheets(path)`)
+- `tests/` – pruebas con pytest
+- `docs/decisions.md` – registro de decisiones con fecha (la más reciente primero)
+- `docs/workflow.md` – diagramas de flujo en Mermaid para el flujo de cambios, CI y configuración local
 
-## Setup (Anaconda / Miniconda, Windows PowerShell)
+## Configuración (Anaconda / Miniconda, PowerShell de Windows)
 
-Anaconda's `defaults` channel needs its Terms of Service accepted, so the env is built from `conda-forge` only:
+El canal `defaults` de Anaconda exige aceptar sus Términos de Servicio, así que el entorno se crea solo desde `conda-forge`:
 
 ```powershell
 conda create -n msense01 --override-channels -c conda-forge python=3.8 pip -y
@@ -17,18 +17,18 @@ conda activate msense01
 python -m pip install -e ".[dev]"
 ```
 
-`environment.yml` records the same spec (Python 3.8, conda-forge, editable install with dev extras).
+`environment.yml` registra la misma especificación (Python 3.8, conda-forge, instalación editable con dependencias de desarrollo).
 
-## Run the BH Data plan view
+## Ejecutar la vista en planta de BH Data
 
 ```powershell
 conda activate msense01
 python -m msense01 "src\MTL New Hire Coding Exercise.xlsx" --out bh_plan_view.html
 ```
 
-This writes an interactive HTML file and prints its full path. Open it in a browser. Plotly.js loads from a CDN, so the browser needs internet access.
+Esto escribe un archivo HTML interactivo e imprime su ruta completa. Ábralo en el navegador. Plotly.js se carga desde un CDN, así que el navegador necesita acceso a internet.
 
-## Test
+## Pruebas
 
 ```powershell
 python -m pytest

@@ -1,51 +1,51 @@
-# Decisions
+# Decisiones
 
-Newest first.
+De la más reciente a la más antigua.
 
-## 2026-12-11 — Command-line entry point
+## 2026-12-11 — Punto de entrada por línea de comandos
 
-- `python -m msense01 WORKBOOK [--out PATH]` reads the BH Data sheet and writes the plan view as standalone HTML. The default output is `bh_plan_view.html` in the current folder.
-- The workbook path is a required argument, because the workbook is untracked and not part of the repo.
+- `python -m msense01 WORKBOOK [--out PATH]` lee la hoja BH Data y escribe la vista en planta como HTML independiente. La salida por defecto es `bh_plan_view.html` en la carpeta actual.
+- La ruta del libro es un argumento obligatorio, porque el libro no está en git y no forma parte del repositorio.
 
-## 2026-12-11 — Plan view legends and full-number axes
+## 2026-12-11 — Leyendas de la vista en planta y ejes con números completos
 
-- Colour bar titles describe each grade: `bh_cu_%` as Copper % and `bh_mo_%` as Molybdenum %, both from laboratory assay of the blasthole.
-- Axis ticks use plotly `tickformat="d"`, so coordinates read 84000 rather than 84k.
+- Los títulos de la barra de colores describen cada ley: `bh_cu_%` como Copper % y `bh_mo_%` como Molybdenum %, ambos a partir del ensayo de laboratorio del pozo.
+- Las marcas de los ejes usan `tickformat="d"` de plotly, así las coordenadas se leen 84000 y no 84k.
 
-## 2026-12-11 — BH Data plan view built with plotly
+## 2026-12-11 — Vista en planta de BH Data construida con plotly
 
-- `msense01.data.build_bh_plan_view(bh)` returns a plotly figure: x_coord against y_coord, one trace per bench, coloured by Cu (`bh_cu_%`) with a dropdown to switch to Mo (`bh_mo_%`). The Bench dropdown shows one bench at a time, with no "All benches" option.
-- Hover shows full values (no rounding) for blasthole_ref_no, blasthole_pattern, x_coord, y_coord, z_coord, bh_cu_% and bh_mo_%.
-- This branch is based on `feat/data-loader` (PR #6), which adds `data.py`. Until #6 merges, the PR diff includes its commit.
+- `msense01.data.build_bh_plan_view(bh)` devuelve una figura de plotly: x_coord contra y_coord, una traza por banco, coloreada por Cu (`bh_cu_%`), con un menú desplegable para cambiar a Mo (`bh_mo_%`). El menú Bench muestra un banco a la vez, sin la opción "All benches".
+- Al pasar el cursor se muestran los valores completos (sin redondeo) de blasthole_ref_no, blasthole_pattern, x_coord, y_coord, z_coord, bh_cu_% y bh_mo_%.
+- Esta rama parte de `feat/data-loader` (PR #6), que agrega `data.py`. Hasta que #6 se fusione, el diff del PR incluye su commit.
 
-## 2026-12-11 — Workbook loader takes a path, is not tied to the file
+## 2026-12-11 — El cargador del libro recibe una ruta y no está atado al archivo
 
-- `msense01.data.load_sheets(path)` reads the three sheets into a dict of DataFrames. The path is an argument, not a default, because the workbook is untracked and CI doesn't have it.
-- Tests build a small workbook in a temp folder, so they run in CI without the real data.
+- `msense01.data.load_sheets(path)` lee las tres hojas en un diccionario de DataFrames. La ruta es un argumento, no un valor por defecto, porque el libro no está en git y CI no lo tiene.
+- Las pruebas construyen un libro pequeño en una carpeta temporal, así que corren en CI sin los datos reales.
 
-## 2026-12-11 — openpyxl as runtime dependency
+## 2026-12-11 — openpyxl como dependencia de ejecución
 
-- `openpyxl>=3.1,<3.2` (3.1.5 installed). pandas needs it to read `.xlsx` files. Its metadata declares `Requires-Python >=3.8`.
-- This branch is based on `deps/plotly` (PR #4), which is based on `deps/numpy-pandas` (PR #3). Until #3 and #4 merge, the PR diff includes their commits.
+- `openpyxl>=3.1,<3.2` (3.1.5 instalado). pandas lo necesita para leer archivos `.xlsx`. Sus metadatos declaran `Requires-Python >=3.8`.
+- Esta rama parte de `deps/plotly` (PR #4), que parte de `deps/numpy-pandas` (PR #3). Hasta que #3 y #4 se fusionen, el diff del PR incluye sus commits.
 
-## 2026-12-11 — plotly as runtime dependency
+## 2026-12-11 — plotly como dependencia de ejecución
 
-- `plotly>=7.1,<8` (7.1.0 installed). Its metadata declares `Requires-Python >=3.8`, so it supports the project's target.
-- Charts can be exported as standalone HTML (`write_html`). Cloudflare Pages can host those files, but not Dash apps. Deployment is deferred.
-- This branch is based on `deps/numpy-pandas` (PR #3). Its PR will include the numpy/pandas commit until #3 merges.
+- `plotly>=7.1,<8` (7.1.0 instalado). Sus metadatos declaran `Requires-Python >=3.8`, así que soporta la versión objetivo del proyecto.
+- Los gráficos se pueden exportar como HTML independiente (`write_html`). Cloudflare Pages puede alojar esos archivos, pero no aplicaciones Dash. El despliegue queda pendiente.
+- Esta rama parte de `deps/numpy-pandas` (PR #3). Su PR incluirá el commit de numpy/pandas hasta que #3 se fusione.
 
-## 2026-12-11 — numpy and pandas as runtime dependencies
+## 2026-12-11 — numpy y pandas como dependencias de ejecución
 
-- Pinned to the newest releases that support Python 3.8: `numpy>=1.24,<1.25` (1.24.4) and `pandas>=2.0,<2.1` (2.0.3). Newer releases dropped Python 3.8.
+- Fijados a las versiones más nuevas que soportan Python 3.8: `numpy>=1.24,<1.25` (1.24.4) y `pandas>=2.0,<2.1` (2.0.3). Las versiones nuevas dejaron de soportar Python 3.8.
 
-## 2026-12-11 — Mermaid flowcharts in Markdown, no Python package
+## 2026-12-11 — Diagramas de flujo en Mermaid dentro de Markdown, sin paquete de Python
 
-- Diagrams are Mermaid code blocks in `docs/workflow.md`. GitHub renders them natively, so no Python library (such as `mermaid-py`) or Node tooling is added.
-- Rendering was not checked locally; it is checked on the GitHub PR page.
+- Los diagramas son bloques de código Mermaid en `docs/workflow.md`. GitHub los renderiza de forma nativa, así que no se agrega ninguna biblioteca de Python (como `mermaid-py`) ni herramientas de Node.
+- El renderizado no se verificó localmente; se verifica en la página del PR de GitHub.
 
-## 2026-12-11 — Blank Python 3.8 project scaffold
+## 2026-12-11 — Estructura base del proyecto Python 3.8
 
-- Python 3.8 target (`requires-python = ">=3.8,<3.9"`). Installed Python 3.8.10 via winget for verification.
-- `src/` layout with setuptools; pytest as the only dev dependency.
-- No spec or PRD carried over from earlier projects. `docs/spec.md` is not written yet: it will be written from the brainstormed design once the project's purpose is defined.
-- Existing `src/MTL New Hire Coding Exercise.xlsx` left untouched.
+- Versión objetivo de Python 3.8 (`requires-python = ">=3.8,<3.9"`). Se instaló Python 3.8.10 con winget para verificar.
+- Estructura `src/` con setuptools; pytest como única dependencia de desarrollo.
+- No se trajo ninguna especificación ni PRD de proyectos anteriores. `docs/spec.md` aún no está escrito: se escribirá a partir del diseño acordado una vez definido el propósito del proyecto.
+- El archivo existente `src/MTL New Hire Coding Exercise.xlsx` no fue modificado.
