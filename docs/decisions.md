@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-11 — BH Data plan view built with plotly
+
+- `msense01.data.build_bh_plan_view(bh)` returns a plotly figure: x_coord against y_coord, one trace per bench, coloured by Cu (`bh_cu_%`) with a dropdown to switch to Mo (`bh_mo_%`). The Bench dropdown shows one bench at a time, with no "All benches" option.
+- Hover shows full values (no rounding) for blasthole_ref_no, blasthole_pattern, x_coord, y_coord, z_coord, bh_cu_% and bh_mo_%.
+- This branch is based on `feat/data-loader` (PR #6), which adds `data.py`. Until #6 merges, the PR diff includes its commit.
+
 ## 2026-12-11 — Workbook loader takes a path, is not tied to the file
 
 - `msense01.data.load_sheets(path)` reads the three sheets into a dict of DataFrames. The path is an argument, not a default, because the workbook is untracked and CI doesn't have it.
