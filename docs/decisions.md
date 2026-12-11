@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-11 — openpyxl as runtime dependency
+
+- `openpyxl>=3.1,<3.2` (3.1.5 installed). pandas needs it to read `.xlsx` files. Its metadata declares `Requires-Python >=3.8`.
+- This branch is based on `deps/plotly` (PR #4), which is based on `deps/numpy-pandas` (PR #3). Until #3 and #4 merge, the PR diff includes their commits.
+
 ## 2026-12-11 — plotly as runtime dependency
 
 - `plotly>=7.1,<8` (7.1.0 installed). Its metadata declares `Requires-Python >=3.8`, so it supports the project's target.
