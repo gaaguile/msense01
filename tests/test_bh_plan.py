@@ -66,6 +66,15 @@ def test_legends_describe_cu_and_mo_from_assay():
     assert "from laboratory assay" in mo_title
 
 
+def test_grade_colours_run_red_low_to_blue_high():
+    fig = build_bh_plan_view(_bh_sample())
+
+    for trace in fig.data:
+        scale = trace.marker.colorscale
+        assert scale[0][1] == "red"  # lowest grade
+        assert scale[-1][1] == "blue"  # highest grade
+
+
 def test_axes_show_whole_numbers_in_full():
     fig = build_bh_plan_view(_bh_sample())
 
