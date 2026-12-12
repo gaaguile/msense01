@@ -173,7 +173,7 @@ function renderBucket() {
   document.getElementById("bp-count").textContent = x.length.toLocaleString("en-US") + " buckets shown";
   Plotly.react("bp-plot", [{
     type: "scatter3d", mode: "markers", x: x, y: y, z: z,
-    marker: { size: 2, color: cu, cmin: 0, cmax: 1.0, colorscale: [[0, "red"], [1, "blue"]], colorbar: { title: "cugrade" } },
+    marker: { size: 2, color: cu, cmin: 0, cmax: 1.0, colorscale: [[0, "red"], [1, "blue"]], colorbar: { title: BP.cuLegend } },
     hovertemplate: "x_coord: %{x:.0f}<br>y_coord: %{y:.0f}<br>z_coord: %{z:.2f}<extra></extra>"
   }], {
     margin: { l: 0, r: 0, t: 0, b: 0 },
@@ -181,7 +181,10 @@ function renderBucket() {
       xaxis: { title: "x_coord", tickformat: "d" },
       yaxis: { title: "y_coord", tickformat: "d" },
       zaxis: { title: "z_coord", tickformat: "d" },
-      aspectmode: "data"
+      aspectmode: "data",
+      // Vista por defecto desde arriba: el origen de los ejes (mínimo x, mínimo y)
+      // queda en la esquina inferior izquierda. El usuario puede girar el gráfico.
+      camera: { eye: { x: 0, y: 0, z: 2.5 }, up: { x: 0, y: 1, z: 0 } }
     }
   }, { responsive: true });
 }

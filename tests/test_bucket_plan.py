@@ -46,6 +46,18 @@ def test_grade_ranges_come_from_the_data():
     assert payload["moMax"] == 0.005
 
 
+def test_cugrade_legend_uses_the_column_description():
+    payload = build_bucket_plan_payload(
+        _bucket(), {"cugrade": "SS predicted copper grade"}
+    )
+
+    assert payload["cuLegend"] == "cugrade:<br>SS predicted copper grade"
+
+
+def test_cugrade_legend_falls_back_to_the_column_name():
+    assert build_bucket_plan_payload(_bucket())["cuLegend"] == "cugrade"
+
+
 def test_rows_without_coordinates_or_grades_are_dropped():
     bucket = _bucket()
     bucket.loc[0, "x_coord"] = None

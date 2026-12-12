@@ -35,7 +35,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     bh_figure = build_bh_plan_view(sheets["BH Data"])
     descriptions = load_descriptions(sheets["Column Descriptions"])
     eda_payload = build_eda_payload(sheets["Bucket Data"], descriptions)
-    bucket_payload = build_bucket_plan_payload(sheets["Bucket Data"])
+    bucket_payload = build_bucket_plan_payload(sheets["Bucket Data"], descriptions)
     page = build_report_page(bh_figure, eda_payload, bucket_payload)
     args.out.write_text(page, encoding="utf-8")
     print(args.out.resolve())

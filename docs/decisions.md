@@ -2,6 +2,11 @@
 
 De la más reciente a la más antigua.
 
+## 2026-12-12 — Vista por defecto desde arriba y leyenda de cugrade
+
+- La pestaña Bucket Data plan view abre en vista desde arriba, con el origen de los ejes (mínimo x, mínimo y) en la esquina inferior izquierda. El usuario puede girar el gráfico.
+- La barra de colores se titula "cugrade:" más la descripción de la hoja Column Descriptions ("SS predicted copper grade"), igual que las leyendas de la vista BH. Si la hoja no tiene descripción, queda sólo "cugrade".
+
 ## 2026-12-12 — Pestaña Bucket Data plan view (vista 3D)
 
 - La página tiene una tercera pestaña, "Bucket Data plan view", con un gráfico 3D de Bucket Data que usa x_coord, y_coord y z_coord. Los puntos se colorean por cugrade con la misma escala roja a azul de la vista BH, fija de 0 a 1.0.
