@@ -162,19 +162,20 @@ function renderBucket() {
   const dv = Number(BP_DAY.value);
   const cuLo = Number(BP_CU_MIN.value), cuHi = Number(BP_CU_MAX.value);
   const moLo = Number(BP_MO_MIN.value), moHi = Number(BP_MO_MAX.value);
-  const x = [], y = [], z = [], cu = [];
+  const x = [], y = [], z = [], cu = [], mo = [];
   for (let i = 0; i < BP.x.length; i++) {
     if (sv >= 0 && BP.s[i] !== sv) continue;
     if (dv >= 0 && BP.d[i] !== dv) continue;
     if (BP.cu[i] < cuLo || BP.cu[i] > cuHi) continue;
     if (BP.mo[i] < moLo || BP.mo[i] > moHi) continue;
-    x.push(BP.x[i]); y.push(BP.y[i]); z.push(BP.z[i]); cu.push(BP.cu[i]);
+    x.push(BP.x[i]); y.push(BP.y[i]); z.push(BP.z[i]); cu.push(BP.cu[i]); mo.push(BP.mo[i]);
   }
   document.getElementById("bp-count").textContent = x.length.toLocaleString("en-US") + " buckets shown";
   Plotly.react("bp-plot", [{
     type: "scatter3d", mode: "markers", x: x, y: y, z: z,
+    customdata: cu.map((c, i) => [c, mo[i]]),
     marker: { size: 2, color: cu, cmin: 0, cmax: 1.0, colorscale: [[0, "red"], [1, "blue"]], colorbar: { title: BP.cuLegend } },
-    hovertemplate: "x_coord: %{x:.0f}<br>y_coord: %{y:.0f}<br>z_coord: %{z:.2f}<extra></extra>"
+    hovertemplate: "x_coord: %{x:.0f}<br>y_coord: %{y:.0f}<br>z_coord: %{z:.2f}<br>cugrade: %{customdata[0]:.3f}<br>mograde: %{customdata[1]:.3f}<extra></extra>"
   }], {
     margin: { l: 0, r: 0, t: 0, b: 0 },
     scene: {
