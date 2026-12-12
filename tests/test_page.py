@@ -76,6 +76,13 @@ def test_bucket_plan_data_is_embedded_as_json():
     assert '"shovels":["Shovel A"]' in html
 
 
+def test_bucket_tab_starts_in_top_down_plan_view():
+    html = _page()
+
+    assert "camera: { eye: { x: 0, y: 0, z: 2.5 }, up: { x: 0, y: 1, z: 0 } }" in html
+    assert "title: BP.cuLegend" in html  # título de la barra tomado de los datos
+
+
 def test_eda_data_is_embedded_as_json():
     html = _page()
 

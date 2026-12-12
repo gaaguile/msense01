@@ -7,19 +7,30 @@ Shovel, Day, cugrade y mograde se aplican en el navegador, sobre estos arreglos.
 
 from typing import Any, Dict
 
+from typing import Dict, Optional
+
 import pandas as pd
 
 NO_DAY = "(no day)"
 
 
-def build_bucket_plan_payload(bucket: pd.DataFrame) -> Dict[str, Any]:
+def build_bucket_plan_payload(
+    bucket: pd.DataFrame, descriptions: Optional[Dict[str, str]] = None
+) -> Dict[str, Any]:
     """Arma los arreglos que usa la pestaña Bucket Data plan view.
 
     Quita las filas sin coordenadas, shovel o cugrade o mograde. Los puntos
     guardan x, y, z, cugrade y mograde; shovel y day van como índices sobre las
     listas ordenadas `shovels` y `days`. Las coordenadas se guardan completas
     (sin redondear) para que los filtros coincidan con los datos del libro.
+
+    `cuLegend` es el título de la barra de colores: "cugrade:" más la
+    descripción de la hoja Column Descriptions, si existe.
     """
+    descriptions = descriptions or {}
+    text = descriptions.get("cugrade")
+    cu_legend = "cugrade:<br>" + text if text else "cugrade"
+
     required = ["x_coord", "y_coord", "z_coord", "shovel", "cugrade", "mograde"]
     df = bucket.dropna(subset=required).copy()
     df["day"] = df["day"].astype(str).str[:10].where(df["day"].notna(), NO_DAY)
@@ -43,4 +54,5 @@ def build_bucket_plan_payload(bucket: pd.DataFrame) -> Dict[str, Any]:
         "cuMax": float(df["cugrade"].max()),
         "moMin": float(df["mograde"].min()),
         "moMax": float(df["mograde"].max()),
+        "cuLegend": cu_legend,
     }
