@@ -1,4 +1,4 @@
-"""Datos para la pestaña Bucket Data plan view (vista 3D de Bucket Data).
+"""Datos para la pestaña Bucket Data 3D view (vista 3D de Bucket Data).
 
 Cada fila de Bucket Data es un punto con x_coord, y_coord y z_coord. El color
 es cugrade (rojo bajo, azul alto, escala fija de 0 a 1.0). Los filtros de
@@ -17,7 +17,7 @@ NO_DAY = "(no day)"
 def build_bucket_plan_payload(
     bucket: pd.DataFrame, descriptions: Optional[Dict[str, str]] = None
 ) -> Dict[str, Any]:
-    """Arma los arreglos que usa la pestaña Bucket Data plan view.
+    """Arma los arreglos que usa la pestaña Bucket Data 3D view.
 
     Quita las filas sin coordenadas, shovel o cugrade o mograde. Los puntos
     guardan x, y, z, cugrade y mograde; shovel y day van como índices sobre las

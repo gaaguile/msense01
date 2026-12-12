@@ -49,13 +49,21 @@ def _page(bucket=None):
 def test_page_has_three_tabs_in_order():
     html = _page()
 
-    bh_pos = html.index('data-tab="bh"')
     eda_pos = html.index('data-tab="eda"')
+    bh_pos = html.index('data-tab="bh"')
     bucket_pos = html.index('data-tab="bucket"')
-    assert bh_pos < eda_pos < bucket_pos
+    assert eda_pos < bh_pos < bucket_pos
     assert "BH plan view" in html
     assert "Exploratory Analysis" in html
-    assert "Bucket Data plan view" in html
+    assert "Bucket Data 3D view" in html
+
+
+def test_exploratory_tab_is_active_by_default():
+    html = _page()
+
+    assert '<button class="active" data-tab="eda">' in html
+    assert '<section class="tab active" id="tab-eda">' in html
+    assert 'id="tab-bh">' in html and 'class="tab active" id="tab-bh"' not in html
 
 
 def test_page_embeds_plotly_and_all_sections():

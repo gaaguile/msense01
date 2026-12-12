@@ -16,7 +16,7 @@ _PLOTLY_PLACEHOLDER = "__PLOTLY_JS__"
 
 _TEMPLATE = """<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<title>msense01 - BH plan view, Exploratory Analysis and Bucket Data plan view</title>
+<title>msense01 - Exploratory Analysis, BH plan view and Bucket Data 3D view</title>
 <script>__PLOTLY_JS__</script>
 <style>
  body { font-family: "IBM Plex Mono", Consolas, monospace; margin: 0; color: #111; }
@@ -40,16 +40,16 @@ _TEMPLATE = """<!DOCTYPE html>
 <header>
  <h1>msense01</h1>
  <nav>
-  <button class="active" data-tab="bh">BH plan view</button>
-  <button data-tab="eda">Exploratory Analysis</button>
-  <button data-tab="bucket">Bucket Data plan view</button>
+  <button class="active" data-tab="eda">Exploratory Analysis</button>
+  <button data-tab="bh">BH plan view</button>
+  <button data-tab="bucket">Bucket Data 3D view</button>
  </nav>
 </header>
 <main>
- <section class="tab active" id="tab-bh">
+ <section class="tab" id="tab-bh">
   __BH_PLAN_VIEW__
  </section>
- <section class="tab" id="tab-eda">
+ <section class="tab active" id="tab-eda">
   <h2>Exploratory Analysis: Bucket Data</h2>
   <label>Shovel: <select id="shovel"></select></label>
   <label>Day: <select id="day"></select></label>
@@ -61,7 +61,7 @@ _TEMPLATE = """<!DOCTYPE html>
   <div id="eda-chart" style="height:420px"></div>
  </section>
  <section class="tab" id="tab-bucket">
-  <h2>Bucket Data plan view (x_coord, y_coord, z_coord)</h2>
+  <h2>Bucket Data 3D view (x_coord, y_coord, z_coord)</h2>
   <label>Shovel: <select id="bp-shovel"></select></label>
   <label>Day: <select id="bp-day"></select></label>
   <label>cugrade: <input id="bp-cu-min" type="number" step="0.001"> to <input id="bp-cu-max" type="number" step="0.001"></label>
@@ -142,7 +142,7 @@ COL_SEL.addEventListener("change", () => { renderChart(); renderDescription(); }
 renderAll();
 renderDescription();
 
-// Bucket Data plan view: los filtros se aplican en el navegador sobre los arreglos BP.
+// Bucket Data 3D view: los filtros se aplican en el navegador sobre los arreglos BP.
 const BP_SHOVEL = document.getElementById("bp-shovel");
 const BP_DAY = document.getElementById("bp-day");
 const BP_CU_MIN = document.getElementById("bp-cu-min");

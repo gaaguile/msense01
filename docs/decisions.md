@@ -2,6 +2,11 @@
 
 De la más reciente a la más antigua.
 
+## 2026-12-12 — Orden de pestañas y nombre "Bucket Data 3D view"
+
+- El orden de las pestañas es Exploratory Analysis, BH plan view y Bucket Data 3D view. Exploratory Analysis se abre primero.
+- La pestaña de la vista 3D se llama "Bucket Data 3D view" en la barra y en el título de la sección.
+
 ## 2026-12-12 — Vista por defecto desde arriba y leyenda de cugrade
 
 - La pestaña Bucket Data plan view abre en vista desde arriba, con el origen de los ejes (mínimo x, mínimo y) en la esquina inferior izquierda. El usuario puede girar el gráfico.
