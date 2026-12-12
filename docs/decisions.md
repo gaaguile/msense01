@@ -2,6 +2,12 @@
 
 De la más reciente a la más antigua.
 
+## 2026-12-11 — Descripciones de columnas en Exploratory Analysis
+
+- La hoja Column Descriptions se carga con `msense01.eda.load_descriptions` y la descripción de la columna elegida se muestra bajo el menú Column, en la sección Mean by shovel.
+- La descripción se escribe con `textContent`, no como HTML, para que el texto de la hoja no pueda inyectar código en la página.
+- Si una columna no tiene descripción en la hoja, la página muestra "No description in the Column Descriptions sheet."
+
 ## 2026-12-11 — Página con pestañas: BH plan view y Exploratory Analysis
 
 - `python -m msense01` ahora escribe una sola página HTML con dos pestañas. La pestaña "BH plan view" muestra la vista en planta de BH Data; la pestaña "Exploratory Analysis" muestra estadísticas de Bucket Data con filtros por shovel y por día.

@@ -27,7 +27,9 @@ def _write_workbook(path):
                 "bh_mo_%": [0.0012, 0.0011],
             }
         ),
-        "Column Descriptions": pd.DataFrame({"Column Title": ["shovel"]}),
+        "Column Descriptions": pd.DataFrame(
+            {"Column Title": ["cugrade"], "Description": ["SS predicted copper grade"]}
+        ),
     }
     with pd.ExcelWriter(path) as writer:
         for name, frame in sheets.items():

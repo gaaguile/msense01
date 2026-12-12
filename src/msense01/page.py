@@ -54,6 +54,7 @@ _TEMPLATE = """<!DOCTYPE html>
   <table id="stats"></table>
   <h2>Mean by shovel</h2>
   <label>Column: <select id="column"></select></label>
+  <p class="note" id="col-desc"></p>
   <div id="eda-chart" style="height:420px"></div>
  </section>
 </main>
@@ -114,11 +115,19 @@ function renderChart() {
   }, { responsive: true });
 }
 
+// Descripción de la columna elegida (hoja Column Descriptions). textContent evita inyectar HTML.
+function renderDescription() {
+  const text = (EDA.descriptions || {})[COL_SEL.value];
+  document.getElementById("col-desc").textContent =
+    "Description: " + (text || "No description in the Column Descriptions sheet.");
+}
+
 function renderAll() { renderTable(); renderChart(); }
 SHOVEL_SEL.addEventListener("change", renderAll);
 DAY_SEL.addEventListener("change", renderAll);
-COL_SEL.addEventListener("change", renderChart);
+COL_SEL.addEventListener("change", () => { renderChart(); renderDescription(); });
 renderAll();
+renderDescription();
 </script>
 </body></html>
 """

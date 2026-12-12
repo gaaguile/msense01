@@ -31,12 +31,24 @@ def _stats_rows(frame: pd.DataFrame, columns: List[str]) -> List[list]:
     return rows
 
 
-def build_eda_payload(bucket: pd.DataFrame) -> Dict[str, Any]:
+def load_descriptions(sheet: pd.DataFrame) -> Dict[str, str]:
+    """Convierte la hoja Column Descriptions en {nombre de columna: descripción}."""
+    return {
+        str(title).strip(): str(text).strip()
+        for title, text in zip(sheet["Column Title"], sheet["Description"])
+        if pd.notna(title) and pd.notna(text)
+    }
+
+
+def build_eda_payload(
+    bucket: pd.DataFrame, descriptions: Optional[Dict[str, str]] = None
+) -> Dict[str, Any]:
     """Prepara los datos del análisis exploratorio para la página web.
 
     Calcula las estadísticas para cada combinación de shovel y día (incluidas
     las opciones "All") y las medias por shovel para cada día. Las combinaciones
-    sin datos se omiten.
+    sin datos se omiten. Las descripciones (de la hoja Column Descriptions) se
+    incluyen para mostrarlas junto a la columna elegida.
     """
     frame = bucket.copy()
     frame["day_key"] = pd.to_datetime(frame["day"]).dt.strftime("%Y-%m-%d")
@@ -63,6 +75,7 @@ def build_eda_payload(bucket: pd.DataFrame) -> Dict[str, Any]:
         "shovels": ["All"] + shovels,
         "days": ["All"] + days,
         "columns": columns,
+        "descriptions": {c: descriptions[c] for c in columns if descriptions and c in descriptions},
         "stats": stats,
         "means": means,
     }

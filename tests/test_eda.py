@@ -1,6 +1,6 @@
 import pandas as pd
 
-from msense01.eda import build_eda_payload
+from msense01.eda import build_eda_payload, load_descriptions
 
 
 def _bucket_sample():
@@ -52,6 +52,35 @@ def test_empty_combinations_are_skipped():
 
     assert "Shovel B|2021-04-10" not in payload["stats"]
     assert "Shovel B|2021-04-03" in payload["stats"]
+
+
+def test_descriptions_are_attached_to_columns():
+    sheet = pd.DataFrame(
+        {
+            "Column Title": ["cugrade", "dur", "run_id"],
+            "Description": ["SS predicted copper grade", "Valid reading time", "Unique run ID"],
+        }
+    )
+    payload = build_eda_payload(_bucket_sample(), load_descriptions(sheet))
+
+    assert payload["descriptions"] == {
+        "cugrade": "SS predicted copper grade",
+        "dur": "Valid reading time",
+    }
+
+
+def test_column_without_description_is_left_out():
+    payload = build_eda_payload(_bucket_sample(), {"dur": "Valid reading time"})
+
+    assert "cugrade" not in payload["descriptions"]
+
+
+def test_load_descriptions_skips_blank_rows():
+    sheet = pd.DataFrame(
+        {"Column Title": ["cugrade", None], "Description": ["SS predicted copper grade", "orphan"]}
+    )
+
+    assert load_descriptions(sheet) == {"cugrade": "SS predicted copper grade"}
 
 
 def test_means_by_shovel_for_a_day():
