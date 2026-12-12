@@ -2,6 +2,14 @@
 
 De la más reciente a la más antigua.
 
+## 2026-12-12 — Pestaña Bucket Data plan view (vista 3D)
+
+- La página tiene una tercera pestaña, "Bucket Data plan view", con un gráfico 3D de Bucket Data que usa x_coord, y_coord y z_coord. Los puntos se colorean por cugrade con la misma escala roja a azul de la vista BH, fija de 0 a 1.0.
+- Los filtros de Shovel, Day, cugrade y mograde se aplican en el navegador sobre arreglos incrustados en la página, así que cambiar un filtro no necesita servidor. Los mínimos y máximos de cugrade y mograde empiezan con el rango de los datos.
+- `msense01.bucket_plan.build_bucket_plan_payload` quita las filas sin coordenadas o sin ley. Guarda las coordenadas completas, sin redondear, para que los filtros cuadren con el libro. Las fechas vacías aparecen como "(no day)".
+- La página pesa más porque incrusta las 72.151 filas de Bucket Data. Se aceptó este costo para no necesitar un servidor.
+- Las coordenadas x y y se muestran como números enteros en el tooltip y z_coord con dos decimales, según lo pedido.
+
 ## 2026-12-11 — Descripciones de columnas en Exploratory Analysis
 
 - La hoja Column Descriptions se carga con `msense01.eda.load_descriptions` y la descripción de la columna elegida se muestra bajo el menú Column, en la sección Mean by shovel.

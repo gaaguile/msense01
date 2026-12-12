@@ -1,4 +1,5 @@
-"""Página web con dos pestañas: vista en planta de BH Data y análisis exploratorio."""
+"""Página web con tres pestañas: vista en planta de BH Data, análisis exploratorio
+y vista 3D de Bucket Data."""
 
 import json
 from typing import Any, Dict
@@ -10,11 +11,12 @@ from plotly.offline import get_plotlyjs
 # es el texto más largo y no debe alterar los demás reemplazos.
 _BH_PLACEHOLDER = "__BH_PLAN_VIEW__"
 _DATA_PLACEHOLDER = "__EDA_DATA__"
+_BUCKET_PLACEHOLDER = "__BUCKET_PLAN_DATA__"
 _PLOTLY_PLACEHOLDER = "__PLOTLY_JS__"
 
 _TEMPLATE = """<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<title>msense01 - BH plan view and Exploratory Analysis</title>
+<title>msense01 - BH plan view, Exploratory Analysis and Bucket Data plan view</title>
 <script>__PLOTLY_JS__</script>
 <style>
  body { font-family: "IBM Plex Mono", Consolas, monospace; margin: 0; color: #111; }
@@ -40,6 +42,7 @@ _TEMPLATE = """<!DOCTYPE html>
  <nav>
   <button class="active" data-tab="bh">BH plan view</button>
   <button data-tab="eda">Exploratory Analysis</button>
+  <button data-tab="bucket">Bucket Data plan view</button>
  </nav>
 </header>
 <main>
@@ -57,9 +60,19 @@ _TEMPLATE = """<!DOCTYPE html>
   <p class="note" id="col-desc"></p>
   <div id="eda-chart" style="height:420px"></div>
  </section>
+ <section class="tab" id="tab-bucket">
+  <h2>Bucket Data plan view (x_coord, y_coord, z_coord)</h2>
+  <label>Shovel: <select id="bp-shovel"></select></label>
+  <label>Day: <select id="bp-day"></select></label>
+  <label>cugrade: <input id="bp-cu-min" type="number" step="0.001"> to <input id="bp-cu-max" type="number" step="0.001"></label>
+  <label>mograde: <input id="bp-mo-min" type="number" step="0.0001"> to <input id="bp-mo-max" type="number" step="0.0001"></label>
+  <p class="note" id="bp-count"></p>
+  <div id="bp-plot" style="height:640px"></div>
+ </section>
 </main>
 <script>
 const EDA = __EDA_DATA__;
+const BP = __BUCKET_PLAN_DATA__;
 
 // Pestañas: muestra la sección elegida y ajusta los gráficos a su nuevo tamaño.
 document.querySelectorAll("nav button").forEach(btn => {
@@ -128,21 +141,72 @@ DAY_SEL.addEventListener("change", renderAll);
 COL_SEL.addEventListener("change", () => { renderChart(); renderDescription(); });
 renderAll();
 renderDescription();
+
+// Bucket Data plan view: los filtros se aplican en el navegador sobre los arreglos BP.
+const BP_SHOVEL = document.getElementById("bp-shovel");
+const BP_DAY = document.getElementById("bp-day");
+const BP_CU_MIN = document.getElementById("bp-cu-min");
+const BP_CU_MAX = document.getElementById("bp-cu-max");
+const BP_MO_MIN = document.getElementById("bp-mo-min");
+const BP_MO_MAX = document.getElementById("bp-mo-max");
+
+BP_SHOVEL.add(new Option("All", -1));
+BP.shovels.forEach((s, i) => BP_SHOVEL.add(new Option(s, i)));
+BP_DAY.add(new Option("All", -1));
+BP.days.forEach((d, i) => BP_DAY.add(new Option(d, i)));
+BP_CU_MIN.value = BP.cuMin; BP_CU_MAX.value = BP.cuMax;
+BP_MO_MIN.value = BP.moMin; BP_MO_MAX.value = BP.moMax;
+
+function renderBucket() {
+  const sv = Number(BP_SHOVEL.value);
+  const dv = Number(BP_DAY.value);
+  const cuLo = Number(BP_CU_MIN.value), cuHi = Number(BP_CU_MAX.value);
+  const moLo = Number(BP_MO_MIN.value), moHi = Number(BP_MO_MAX.value);
+  const x = [], y = [], z = [], cu = [];
+  for (let i = 0; i < BP.x.length; i++) {
+    if (sv >= 0 && BP.s[i] !== sv) continue;
+    if (dv >= 0 && BP.d[i] !== dv) continue;
+    if (BP.cu[i] < cuLo || BP.cu[i] > cuHi) continue;
+    if (BP.mo[i] < moLo || BP.mo[i] > moHi) continue;
+    x.push(BP.x[i]); y.push(BP.y[i]); z.push(BP.z[i]); cu.push(BP.cu[i]);
+  }
+  document.getElementById("bp-count").textContent = x.length.toLocaleString("en-US") + " buckets shown";
+  Plotly.react("bp-plot", [{
+    type: "scatter3d", mode: "markers", x: x, y: y, z: z,
+    marker: { size: 2, color: cu, cmin: 0, cmax: 1.0, colorscale: [[0, "red"], [1, "blue"]], colorbar: { title: "cugrade" } },
+    hovertemplate: "x_coord: %{x:.0f}<br>y_coord: %{y:.0f}<br>z_coord: %{z:.2f}<extra></extra>"
+  }], {
+    margin: { l: 0, r: 0, t: 0, b: 0 },
+    scene: {
+      xaxis: { title: "x_coord", tickformat: "d" },
+      yaxis: { title: "y_coord", tickformat: "d" },
+      zaxis: { title: "z_coord", tickformat: "d" },
+      aspectmode: "data"
+    }
+  }, { responsive: true });
+}
+
+[BP_SHOVEL, BP_DAY, BP_CU_MIN, BP_CU_MAX, BP_MO_MIN, BP_MO_MAX].forEach(el => el.addEventListener("change", renderBucket));
+renderBucket();
 </script>
 </body></html>
 """
 
 
-def build_report_page(bh_figure: go.Figure, eda_payload: Dict[str, Any]) -> str:
-    """Devuelve el HTML completo con las pestañas BH plan view y Exploratory Analysis.
+def build_report_page(
+    bh_figure: go.Figure, eda_payload: Dict[str, Any], bucket_payload: Dict[str, Any]
+) -> str:
+    """Devuelve el HTML completo con las tres pestañas.
 
     plotly.js se incrusta en el archivo, así que la página funciona sin conexión.
     """
     bh_html = bh_figure.to_html(full_html=False, include_plotlyjs=False, div_id="bh-plan-view")
     # Evita que el texto de los datos cierre la etiqueta <script> antes de tiempo.
     data_json = json.dumps(eda_payload, separators=(",", ":")).replace("</", "<\\/")
+    bucket_json = json.dumps(bucket_payload, separators=(",", ":")).replace("</", "<\\/")
 
     html = _TEMPLATE.replace(_BH_PLACEHOLDER, bh_html)
     html = html.replace(_DATA_PLACEHOLDER, data_json)
+    html = html.replace(_BUCKET_PLACEHOLDER, bucket_json)
     html = html.replace(_PLOTLY_PLACEHOLDER, get_plotlyjs())
     return html
