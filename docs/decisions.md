@@ -2,6 +2,13 @@
 
 De la más reciente a la más antigua.
 
+## 2026-12-11 — Página con pestañas: BH plan view y Exploratory Analysis
+
+- `python -m msense01` ahora escribe una sola página HTML con dos pestañas. La pestaña "BH plan view" muestra la vista en planta de BH Data; la pestaña "Exploratory Analysis" muestra estadísticas de Bucket Data con filtros por shovel y por día.
+- `msense01.eda.build_eda_payload(bucket)` precalcula las estadísticas para cada combinación de shovel y día (con las opciones "All") y guarda sólo las combinaciones con datos. Esto mantiene el HTML liviano frente a una tabla por combinación.
+- plotly.js se incrusta en el archivo, para que la página funcione sin internet. Así todas las gráficas usan la misma versión de la librería.
+- Se descarta itables para esta tabla: con 528 combinaciones el archivo sería demasiado grande. Por eso la tabla no tiene orden ni búsqueda por ahora.
+
 ## 2026-12-11 — Punto de entrada por línea de comandos
 
 - `python -m msense01 WORKBOOK [--out PATH]` lee la hoja BH Data y escribe la vista en planta como HTML independiente. La salida por defecto es `bh_plan_view.html` en la carpeta actual.

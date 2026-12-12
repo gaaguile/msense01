@@ -6,7 +6,15 @@ from msense01.__main__ import main
 
 def _write_workbook(path):
     sheets = {
-        "Bucket Data": pd.DataFrame({"shovel": ["Shovel B"]}),
+        "Bucket Data": pd.DataFrame(
+            {
+                "shovel": ["Shovel A", "Shovel B"],
+                "day": pd.to_datetime(["2021-04-03", "2021-04-03"]),
+                "run_id": [1, 2],
+                "dur": [1.5, 2.5],
+                "cugrade": [0.16, 0.17],
+            }
+        ),
         "BH Data": pd.DataFrame(
             {
                 "blasthole_ref_no": ["V1-001", "V1-002"],
@@ -26,16 +34,18 @@ def _write_workbook(path):
             frame.to_excel(writer, sheet_name=name, index=False)
 
 
-def test_main_writes_plan_view_html(tmp_path, capsys):
+def test_main_writes_page_with_both_tabs(tmp_path, capsys):
     workbook = tmp_path / "sample.xlsx"
-    out = tmp_path / "plan.html"
+    out = tmp_path / "report.html"
     _write_workbook(workbook)
 
     assert main([str(workbook), "--out", str(out)]) == 0
 
     html = out.read_text(encoding="utf-8")
-    assert "plotly" in html.lower()
-    assert "x_coord" in html
+    assert "BH plan view" in html
+    assert "Exploratory Analysis" in html
+    assert "bh-plan-view" in html
+    assert "Shovel A" in html
     assert str(out.resolve()) in capsys.readouterr().out
 
 
