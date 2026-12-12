@@ -30,7 +30,7 @@ flowchart LR
     T[Disparador: pull_request o push a main] --> R[Iniciar runner ubuntu-22.04]
     R --> C[Descargar el repositorio]
     C --> P[Configurar Python 3.8]
-    P --> I[pip install -e .[dev]]
+    P --> I["pip install -e .[dev]"]
     I --> X[python -m pytest]
     X -->|código 0| OK[Check en verde]
     X -->|falla una prueba| NO[Check en rojo]
@@ -66,6 +66,6 @@ Cómo una máquina nueva obtiene el entorno del proyecto.
 flowchart TD
     A[Instalar Miniconda] --> B[conda create -n msense01 con python=3.8 desde conda-forge]
     B --> C[conda activate msense01]
-    C --> D[python -m pip install -e .[dev]]
+    C --> D["python -m pip install -e .[dev]"]
     D --> E[python -m pytest]
 ```
