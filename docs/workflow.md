@@ -36,6 +36,28 @@ flowchart LR
     X -->|falla una prueba| NO[Check en rojo]
 ```
 
+## Generación del informe
+
+Cómo el libro de Excel se convierte en la página HTML con sus tres pestañas.
+
+```mermaid
+flowchart TD
+    X[(src/MTL New Hire Coding Exercise.xlsx)] --> L[load_sheets: lee las hojas]
+    L --> BH[BH Data]
+    L --> CD[Column Descriptions]
+    L --> BD[Bucket Data]
+    BH --> F[build_bh_plan_view: figura Plotly de la vista BH]
+    CD --> DS[load_descriptions: diccionario de descripciones]
+    BD --> EDA[build_eda_payload: datos de Exploratory Analysis]
+    DS --> EDA
+    BD --> BP[build_bucket_plan_payload: coordenadas, leyes y filtros]
+    DS --> BP
+    F --> P[build_report_page: inserta los datos y Plotly.js en la plantilla]
+    EDA --> P
+    BP --> P
+    P --> O[(msense01_report.html: página independiente)]
+```
+
 ## Configuración local
 
 Cómo una máquina nueva obtiene el entorno del proyecto.
