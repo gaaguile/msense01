@@ -13,6 +13,13 @@ def _round(value: Any) -> Optional[float]:
     return None if pd.isna(value) else round(float(value), 4)
 
 
+def _stat(series: pd.Series, name: str) -> Optional[float]:
+    """Calcula un estadístico; si la columna no tiene datos, devuelve None sin advertencias."""
+    if series.count() == 0:
+        return None
+    return _round(getattr(series, name)())
+
+
 def _stats_rows(frame: pd.DataFrame, columns: List[str]) -> List[list]:
     """Una fila por columna: nombre, count, mean, std, min, median, max, missing."""
     rows = []
@@ -21,11 +28,11 @@ def _stats_rows(frame: pd.DataFrame, columns: List[str]) -> List[list]:
         rows.append([
             col,
             int(s.count()),
-            _round(s.mean()),
-            _round(s.std()),
-            _round(s.min()),
-            _round(s.median()),
-            _round(s.max()),
+            _stat(s, "mean"),
+            _stat(s, "std"),
+            _stat(s, "min"),
+            _stat(s, "median"),
+            _stat(s, "max"),
             int(s.isna().sum()),
         ])
     return rows
@@ -69,7 +76,7 @@ def build_eda_payload(
             if subset.empty:
                 continue
             stats[f"{shovel}|{day}"] = _stats_rows(subset, columns)
-            means.setdefault(day, {})[shovel] = {c: _round(subset[c].mean()) for c in columns}
+            means.setdefault(day, {})[shovel] = {c: _stat(subset[c], "mean") for c in columns}
 
     return {
         "shovels": ["All"] + shovels,
