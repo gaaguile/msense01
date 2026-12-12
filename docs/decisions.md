@@ -2,6 +2,10 @@
 
 De la más reciente a la más antigua.
 
+## 2026-12-12 — Diagrama de flujo de la generación del informe
+
+- `docs/workflow.md` tiene un diagrama Mermaid de cómo el libro de Excel pasa por `msense01.__main__` hasta el HTML final. Se actualiza en el mismo PR que cambie esa cadena.
+
 ## 2026-12-12 — Orden de pestañas y nombre "Bucket Data 3D view"
 
 - El orden de las pestañas es Exploratory Analysis, BH plan view y Bucket Data 3D view. Exploratory Analysis se abre primero.
