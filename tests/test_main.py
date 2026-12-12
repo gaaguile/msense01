@@ -50,7 +50,7 @@ def test_main_writes_page_with_all_three_tabs(tmp_path, capsys):
     html = out.read_text(encoding="utf-8")
     assert "BH plan view" in html
     assert "Exploratory Analysis" in html
-    assert "Bucket Data plan view" in html
+    assert "Bucket Data 3D view" in html
     assert "const BP = {" in html
     assert "bh-plan-view" in html
     assert "Shovel A" in html

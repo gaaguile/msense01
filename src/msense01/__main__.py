@@ -1,8 +1,8 @@
 """Punto de entrada por línea de comandos: python -m msense01 WORKBOOK [--out PATH].
 
-Lee el libro y escribe una página HTML independiente con tres pestañas:
-BH plan view (vista en planta de BH Data), Exploratory Analysis (análisis
-exploratorio de Bucket Data) y Bucket Data plan view (vista 3D de Bucket Data).
+Lee el libro y escribe una página HTML independiente con tres pestañas, en este
+orden: Exploratory Analysis (análisis exploratorio de Bucket Data), BH plan view
+(vista en planta de BH Data) y Bucket Data 3D view (vista 3D de Bucket Data).
 """
 
 import argparse
