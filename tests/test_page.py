@@ -91,6 +91,14 @@ def test_bucket_tab_starts_in_top_down_plan_view():
     assert "title: BP.cuLegend" in html  # título de la barra tomado de los datos
 
 
+def test_bucket_hover_shows_cugrade_and_mograde():
+    html = _page()
+
+    assert "customdata: cu.map((c, i) => [c, mo[i]])" in html
+    assert "cugrade: %{customdata[0]:.3f}" in html
+    assert "mograde: %{customdata[1]:.3f}" in html
+
+
 def test_eda_data_is_embedded_as_json():
     html = _page()
 
