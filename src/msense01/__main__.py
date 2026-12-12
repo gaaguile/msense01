@@ -1,7 +1,8 @@
 """Punto de entrada por línea de comandos: python -m msense01 WORKBOOK [--out PATH].
 
-Lee la hoja BH Data del libro y escribe la vista en planta como un archivo HTML
-independiente (plotly.js se carga desde un CDN).
+Lee el libro y escribe una página HTML independiente con dos pestañas:
+BH plan view (vista en planta de BH Data) y Exploratory Analysis (análisis
+exploratorio de Bucket Data).
 """
 
 import argparse
@@ -9,14 +10,16 @@ from pathlib import Path
 from typing import List, Optional
 
 from msense01.data import build_bh_plan_view, load_sheets
+from msense01.eda import build_eda_payload
+from msense01.page import build_report_page
 
-DEFAULT_OUT = "bh_plan_view.html"
+DEFAULT_OUT = "msense01_report.html"
 
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m msense01",
-        description="Write the BH Data plan view (x_coord, y_coord by bench) as HTML.",
+        description="Write the BH plan view and Exploratory Analysis as one HTML page.",
     )
     parser.add_argument("workbook", type=Path, help="path to the .xlsx workbook")
     parser.add_argument(
@@ -28,8 +31,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = parser.parse_args(argv)
 
     sheets = load_sheets(args.workbook)
-    fig = build_bh_plan_view(sheets["BH Data"])
-    fig.write_html(str(args.out), include_plotlyjs="cdn")
+    bh_figure = build_bh_plan_view(sheets["BH Data"])
+    eda_payload = build_eda_payload(sheets["Bucket Data"])
+    args.out.write_text(build_report_page(bh_figure, eda_payload), encoding="utf-8")
     print(args.out.resolve())
     return 0
 
