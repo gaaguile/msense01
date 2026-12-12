@@ -19,19 +19,20 @@ python -m pip install -e ".[dev]"
 
 `environment.yml` registra la misma especificación (Python 3.8, conda-forge, instalación editable con dependencias de desarrollo).
 
-## Generar la página web (BH plan view y Exploratory Analysis)
+## Generar la página web (BH plan view, Exploratory Analysis y Bucket Data plan view)
 
 ```powershell
 conda activate msense01
 python -m msense01 "src\MTL New Hire Coding Exercise.xlsx" --out msense01_report.html
 ```
 
-Esto escribe una página HTML con dos pestañas e imprime su ruta completa:
+Esto escribe una página HTML con tres pestañas e imprime su ruta completa:
 
 - **BH plan view:** vista en planta de BH Data (x_coord contra y_coord) por banco, coloreada por ley de Cu o Mo.
 - **Exploratory Analysis:** estadísticas de Bucket Data con filtros por shovel y por día, y un gráfico de medias por shovel.
+- **Bucket Data plan view:** vista 3D de Bucket Data (x_coord, y_coord, z_coord) coloreada por cugrade, con filtros por shovel, día, cugrade y mograde.
 
-Ábrala en el navegador. plotly.js va incrustado en el archivo, así que no necesita conexión a internet, pero el archivo pesa unos 6–7 MB.
+Ábrala en el navegador. plotly.js va incrustado en el archivo, así que no necesita conexión a internet. El archivo pesa varios MB, según las filas de Bucket Data.
 
 ## Pruebas
 

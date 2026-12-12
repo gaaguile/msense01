@@ -1,14 +1,15 @@
 """Punto de entrada por línea de comandos: python -m msense01 WORKBOOK [--out PATH].
 
-Lee el libro y escribe una página HTML independiente con dos pestañas:
-BH plan view (vista en planta de BH Data) y Exploratory Analysis (análisis
-exploratorio de Bucket Data).
+Lee el libro y escribe una página HTML independiente con tres pestañas:
+BH plan view (vista en planta de BH Data), Exploratory Analysis (análisis
+exploratorio de Bucket Data) y Bucket Data plan view (vista 3D de Bucket Data).
 """
 
 import argparse
 from pathlib import Path
 from typing import List, Optional
 
+from msense01.bucket_plan import build_bucket_plan_payload
 from msense01.data import build_bh_plan_view, load_sheets
 from msense01.eda import build_eda_payload, load_descriptions
 from msense01.page import build_report_page
@@ -34,7 +35,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     bh_figure = build_bh_plan_view(sheets["BH Data"])
     descriptions = load_descriptions(sheets["Column Descriptions"])
     eda_payload = build_eda_payload(sheets["Bucket Data"], descriptions)
-    args.out.write_text(build_report_page(bh_figure, eda_payload), encoding="utf-8")
+    bucket_payload = build_bucket_plan_payload(sheets["Bucket Data"])
+    page = build_report_page(bh_figure, eda_payload, bucket_payload)
+    args.out.write_text(page, encoding="utf-8")
     print(args.out.resolve())
     return 0
 

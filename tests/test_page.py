@@ -1,5 +1,6 @@
 import pandas as pd
 
+from msense01.bucket_plan import build_bucket_plan_payload
 from msense01.data import build_bh_plan_view
 from msense01.eda import build_eda_payload
 from msense01.page import build_report_page
@@ -28,31 +29,51 @@ def _bucket_frame():
             "run_id": [1],
             "dur": [1.5],
             "cugrade": [0.16],
+            "mograde": [0.002],
+            "x_coord": [84000.5],
+            "y_coord": [40000.1],
+            "z_coord": [964.5],
         }
     )
 
 
-def _page():
-    return build_report_page(build_bh_plan_view(_bh_frame()), build_eda_payload(_bucket_frame()))
+def _page(bucket=None):
+    bucket = _bucket_frame() if bucket is None else bucket
+    return build_report_page(
+        build_bh_plan_view(_bh_frame()),
+        build_eda_payload(bucket),
+        build_bucket_plan_payload(bucket),
+    )
 
 
-def test_page_has_both_tabs_in_order():
+def test_page_has_three_tabs_in_order():
     html = _page()
 
     bh_pos = html.index('data-tab="bh"')
     eda_pos = html.index('data-tab="eda"')
-    assert bh_pos < eda_pos
+    bucket_pos = html.index('data-tab="bucket"')
+    assert bh_pos < eda_pos < bucket_pos
     assert "BH plan view" in html
     assert "Exploratory Analysis" in html
+    assert "Bucket Data plan view" in html
 
 
-def test_page_embeds_plotly_and_both_sections():
+def test_page_embeds_plotly_and_all_sections():
     html = _page()
 
     assert 'id="tab-bh"' in html
     assert 'id="tab-eda"' in html
+    assert 'id="tab-bucket"' in html
     assert 'id="bh-plan-view"' in html
+    assert 'id="bp-plot"' in html
     assert "Plotly" in html  # plotly.js incrustado, sin CDN
+
+
+def test_bucket_plan_data_is_embedded_as_json():
+    html = _page()
+
+    assert "const BP = {" in html
+    assert '"shovels":["Shovel A"]' in html
 
 
 def test_eda_data_is_embedded_as_json():
@@ -65,7 +86,7 @@ def test_eda_data_is_embedded_as_json():
 def test_script_data_cannot_close_the_script_tag():
     bucket = _bucket_frame()
     bucket["shovel"] = "Shovel </script>"
-    html = build_report_page(build_bh_plan_view(_bh_frame()), build_eda_payload(bucket))
+    html = _page(bucket)
 
     assert "Shovel </script>" not in html
     assert "Shovel <\\/script>" in html

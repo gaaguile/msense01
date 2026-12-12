@@ -13,6 +13,10 @@ def _write_workbook(path):
                 "run_id": [1, 2],
                 "dur": [1.5, 2.5],
                 "cugrade": [0.16, 0.17],
+                "mograde": [0.002, 0.003],
+                "x_coord": [84000.5, 84001.25],
+                "y_coord": [40000.1, 40001.4],
+                "z_coord": [964.5, 965.1],
             }
         ),
         "BH Data": pd.DataFrame(
@@ -36,7 +40,7 @@ def _write_workbook(path):
             frame.to_excel(writer, sheet_name=name, index=False)
 
 
-def test_main_writes_page_with_both_tabs(tmp_path, capsys):
+def test_main_writes_page_with_all_three_tabs(tmp_path, capsys):
     workbook = tmp_path / "sample.xlsx"
     out = tmp_path / "report.html"
     _write_workbook(workbook)
@@ -46,6 +50,8 @@ def test_main_writes_page_with_both_tabs(tmp_path, capsys):
     html = out.read_text(encoding="utf-8")
     assert "BH plan view" in html
     assert "Exploratory Analysis" in html
+    assert "Bucket Data plan view" in html
+    assert "const BP = {" in html
     assert "bh-plan-view" in html
     assert "Shovel A" in html
     assert str(out.resolve()) in capsys.readouterr().out
