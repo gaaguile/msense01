@@ -21,3 +21,10 @@ Thumbs.db
 
 # Office lock files
 ~$*
+
+# Datos confidenciales y salida generada (nunca al repositorio)
+*.xlsx
+msense01_report.html
+
+# Cloudflare (caché local de Wrangler)
+.wrangler/

@@ -2,6 +2,12 @@
 
 De la más reciente a la más antigua.
 
+## 2026-12-12 — Preparación del despliegue público en Cloudflare Pages
+
+- Se documenta el despliegue en `docs/deployment.md`: revisiones previas (repositorio privado, sin secretos versionados, sin reglas de Access), pasos para generar y subir el informe, y cómo retirarlo.
+- El libro (`*.xlsx`), `msense01_report.html` y la caché `.wrangler/` se ignoran en `.gitignore`, para que un `git add .` no los suba.
+- El sitio público incluye los datos del libro. El documento lo advierte y pide confirmar que la empresa lo permite.
+
 ## 2026-12-12 — Diagrama de flujo de la generación del informe
 
 - `docs/workflow.md` tiene un diagrama Mermaid de cómo el libro de Excel pasa por `msense01.__main__` hasta el HTML final. Se actualiza en el mismo PR que cambie esa cadena.
